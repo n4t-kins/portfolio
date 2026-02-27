@@ -1,0 +1,26 @@
+.Galeria {
+    margin: 2rem;
+    height: 20em;
+    gap: 0.5em;
+    display: flex;
+}
+ 
+.Galeria div{
+    flex: 1;
+    background-size: cover ;
+    background-position: center top;
+    transition: all 1s cubic-bezier(.53,.49,.55,.49);
+}
+ 
+    .Galeria div:hover{
+        flex: 5;
+    }
+ 
+    .Galeria:hover div:not(:hover){
+        filter: grayscale(100%);
+    }
+ 
+    /*body{
+        cursor: url("./R.cur"), auto; colocsr cursos com imagem
+    }*/
+    

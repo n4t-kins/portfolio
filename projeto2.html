@@ -1,0 +1,171 @@
+ 
+<!DOCTYPE html>
+<html lang="pt-br">
+ 
+<head>
+    
+    <link rel="stylesheet" href="projeto1.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somador</title>
+ 
+ 
+    <style>
+        body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #cabbbb);
+        }
+        .container{
+            background-color: #cabbbb;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 22px black;
+            text-align: center;
+        }
+        h1{
+            font-size: 18px;
+            margin: 0 0 12px;
+        }
+        .campo{
+            display: flex;
+            gap: 8px;
+            margin: 12px 0;
+        }
+        input[type="number"]{
+            flex: 1;
+            padding: 10px;
+            border: 1px solid black;
+            border-radius: 8px;
+            outline: none;
+            font-size: 16px;
+        }
+ 
+        button{
+            width: 100%;
+            padding: 10px;
+            border: 0;
+            border-radius: 8px;
+            background-color: rgb(27, 77, 117);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+ 
+        .resultado{
+            margin-top: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            color: rgb(77, 6, 6);
+        }
+        .erro{
+            color: red;
+            margin-top: 12px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+ 
+ 
+    </style>
+ 
+ 
+ 
+ 
+ 
+</head>
+ 
+<body>
+    <div class="container">
+        <h1>Somador Rápido </h1>
+        <div class="campo">
+            <input type="number" name="" id="valor1" class="input-valor" placeholder="Primeiro valor" step="1">
+            <input type="number" name="" id="valor2" class="input-valor" placeholder="Segundo valor" step="any">
+        </div>
+        <button id="btnSomar"> Somar </button>
+ 
+        <div id="mensagem" class="erro">    </div>
+        <div id="resultado" class="resultado">     </div>
+ 
+ 
+    </div>
+ 
+    <script>
+        /*java script */
+ 
+         function valido(n) {
+            return n !== '' && !Number.isNaN(Number(n));
+        }
+ 
+        // Função que faz a soma (usa parseFloat para aceitar decimais)
+        function somar() {
+            const v1 = document.getElementById('valor1').value.trim();
+            const v2 = document.getElementById('valor2').value.trim();
+            const msgEl = document.getElementById('mensagem');
+            const resEl = document.getElementById('resultado');
+ 
+            msgEl.textContent = '';
+            resEl.textContent = '';
+ 
+            if (!valido(v1) || !valido(v2)) {
+                msgEl.textContent = 'Preencha os dois campos com números válidos.';
+                return;
+            }
+ 
+            const n1 = parseFloat(v1);
+            const n2 = parseFloat(v2);
+            const soma = n1 + n2;
+ 
+            // Mostrar sem notação científica para números grandes
+            resEl.textContent = 'Resultado: ' + soma.toString();
+        }
+ 
+        // Eventos
+        document.getElementById('btnSomar').addEventListener('click', somar);
+        // Permitir Enter em qualquer input para somar
+        document.querySelectorAll('.input-valor').forEach(input => {
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') somar();
+            });
+        });
+    </script>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    </script>
+ 
+ 
+</body>
+ 
+</html>
+ 
